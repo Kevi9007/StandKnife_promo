@@ -5,7 +5,7 @@ import requests
 
 # --- НАСТРОЙКИ ---
 API_URL = "https://standknife.org/api/promos"
-BOT_TOKEN = "8761854989:AAHYEYc_r7U9dfoS2vdYaZpseBGqp9DR2gE"
+BOT_TOKEN = "Pososi"
 CHANNEL_ID = "-1003596112102"  # или -100...
 CHECK_INTERVAL = 60  # секунд между проверками
 STORAGE_FILE = "sent_codes.json"
