@@ -1,0 +1,37 @@
+name: StandKnife Promo Bot
+
+on:
+  schedule:
+    # Запуск каждые 10 минут (UTC). Можно изменить на */5 * * * * для каждых 5 минут.
+    - cron: "*/10 * * * *"
+  workflow_dispatch: {} # Кнопка ручного запуска во вкладке Actions
+
+jobs:
+  run-bot:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install requests
+
+      - name: Restore sent codes cache
+        uses: actions/cache@v4
+        with:
+          path: sent_codes.json
+          key: sent-codes-${{ github.run_id }}
+          restore-keys: |
+            sent-codes-
+
+      - name: Run promo check
+        env:
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          CHANNEL_ID: ${{ secrets.CHANNEL_ID }}
+          API_URL: https://standknife.org/api/promos
+        run: python bot_fast.py
