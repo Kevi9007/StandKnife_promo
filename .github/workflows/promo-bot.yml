@@ -34,4 +34,5 @@ jobs:
           BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
           CHANNEL_ID: ${{ secrets.CHANNEL_ID }}
           API_URL: https://standknife.org/api/promos
-        run: python bot_fast.py
+        run: python StandKnife_promo/bot_fast.py
+
